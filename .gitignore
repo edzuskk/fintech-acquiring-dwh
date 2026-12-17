@@ -24,3 +24,9 @@ backups/
 .idea/
 .DS_Store
 Thumbs.db
+
+# StarRocks runtime data
+/starrocks/be/storage/
+/starrocks/fe/meta/
+/starrocks/fe/log/
+/starrocks/be/log/
