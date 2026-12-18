@@ -1,4 +1,5 @@
-﻿services:
+﻿
+services:
   postgres:
     image: postgres:16
     container_name: fintech-postgres
@@ -40,6 +41,9 @@
         jobmanager.rpc.address: flink-jobmanager
         jobmanager.memory.process.size: 768m
         parallelism.default: 1
+    volumes:
+      - ./flink/lib/flink-sql-connector-postgres-cdc-3.5.0.jar:/opt/flink/lib/flink-sql-connector-postgres-cdc-3.5.0.jar:ro
+      - ./flink/lib/flink-connector-starrocks-1.2.16_flink-1.20.jar:/opt/flink/lib/flink-connector-starrocks-1.2.16_flink-1.20.jar:ro
     mem_limit: 1g
     depends_on:
       postgres:
@@ -58,6 +62,9 @@
         taskmanager.memory.process.size: 1536m
         taskmanager.numberOfTaskSlots: 2
         parallelism.default: 1
+    volumes:
+      - ./flink/lib/flink-sql-connector-postgres-cdc-3.5.0.jar:/opt/flink/lib/flink-sql-connector-postgres-cdc-3.5.0.jar:ro
+      - ./flink/lib/flink-connector-starrocks-1.2.16_flink-1.20.jar:/opt/flink/lib/flink-connector-starrocks-1.2.16_flink-1.20.jar:ro
     mem_limit: 2g
     depends_on:
       - flink-jobmanager
